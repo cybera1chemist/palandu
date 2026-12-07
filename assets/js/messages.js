@@ -40,7 +40,9 @@ function validateConversation(conversation) {
       message?.type === "file" &&
       typeof message.file?.path === "string" &&
       message.file.path.startsWith("files/") &&
-      typeof message.file.nameTemplate === "string";
+      typeof message.file.nameTemplate === "string" &&
+      (message.file.displayName === undefined ||
+        typeof message.file.displayName === "string");
 
     if (!validBase || (!validText && !validSystem && !validImage && !validLink &&
       !validUnavailableFile && !validFile)) {
@@ -169,8 +171,8 @@ function createAttachmentMessage(message, sender, recipient, dialog) {
   details.className = "attachment-details";
   const title = document.createElement("span");
   title.className = "attachment-title";
-  title.textContent = filename;
-  title.title = filename;
+  title.textContent = message.file.displayName || filename;
+  title.title = title.textContent;
   const subtitle = document.createElement("span");
   subtitle.className = "attachment-subtitle";
   subtitle.textContent = message.file.path.toLowerCase().endsWith(".docx")
