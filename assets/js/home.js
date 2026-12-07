@@ -1,7 +1,7 @@
 import { getCurrentUser, renderAvatar } from "./auth.js";
 import { loadAnnouncements, renderAnnouncementList } from "./announcements.js?v=bold-text-1";
 import { initializeWorkspace } from "./workspace.js";
-import { initializeMessages } from "./messages.js";
+import { initializeMessages } from "./messages.js?confrontation-v2";
 import { initializeNavigation } from "./navigation.js?v=navigation-component-2";
 
 const mainContent = document.querySelector(".main-content");
@@ -126,6 +126,9 @@ try {
         contactAvatar: document.querySelector("#chat-contact-avatar"),
         contactName: document.querySelector("#chat-contact-name"),
         chatMessages: document.querySelector("#chat-messages"),
+        branchOptions: document.querySelector("#chat-branch-options"),
+        messageDraft: document.querySelector("#message-draft"),
+        sendButton: document.querySelector(".send-message-button"),
         downloadDialog: document.querySelector("#file-download-dialog"),
         downloadCancel: document.querySelector("#download-cancel"),
         downloadConfirm: document.querySelector("#download-confirm"),

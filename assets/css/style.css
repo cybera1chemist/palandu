@@ -827,6 +827,39 @@ button {
   list-style: none;
 }
 
+.chat-branch-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.chat-branch-option {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #fff;
+  color: #554d60;
+  cursor: pointer;
+}
+
+.chat-branch-option:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.chat-branch-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.message-compose textarea.is-waiting-for-reply::placeholder {
+  color: #a09aa4;
+  opacity: 1;
+}
+
 .chat-date {
   display: flex;
   justify-content: center;

@@ -17,5 +17,489 @@
       "text": "笔记",
       "url": "https://cybera1chemist.github.io/notebook-pages/"
     }
-  ]
+  ],
+  "confrontation": {
+    "unlock": {
+      "completionKey": "arg-game:fake-ending-completed",
+      "testCommand": "unlock unlock unlock"
+    },
+    "rabbit": {
+      "nickname": "全宇宙超级无敌第一萌☆彡꒰ঌ( ✩ ▽ ✩ )໒꒱彡☆",
+      "avatar": "assets/images/avatars/萌萌小兔兔宝宝.png"
+    },
+    "opening": [
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "我做到了。"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "我上传了忏悔诗的录音后，一千条声音刚好集齐了，反转仪式启动了。"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "天哪！"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "真是太好了！"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "先等等，我有话要问你。"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "……"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "我都还没来得及说一些欢呼庆祝的话"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "你突然这么严肃是要做什么？"
+      }
+    ],
+    "choicePrompt": "（我要质疑……）",
+    "choices": [
+      {
+        "id": "manual",
+        "label": "入职手册",
+        "messages": [
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "你给偏我来时不逢春发送的入职手册文件中，帕拉恩度将炼金术师描述成邪恶的异端分子"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "而我在登录权杖骑士的账号时，却发现了另一份入职手册"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "在那份文件中，帕拉恩度对炼金术师的描述要客观中立得多，并没有抱有那么大的敌意"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "我想，权杖骑士的那份文件，才是原版的入职手册吧？"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "你篡改入职手册的目的究竟是什么？"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "没错，我是篡改了帕拉恩度员工入职手册，但不是为了欺骗那个老奶奶"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "而是为了欺骗你，陌生人"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "这是一种模因植入。若不是我让你看到帕拉恩度对炼金术师充满偏见、抱有恶意，你怎么会轻易相信它是一个邪恶疯狂的组织，怎么会心甘情愿地帮助我们到最后一步？"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "再说了，我又没有完全捏造事实。帕拉恩度确实对员工和炼金术师的管理十分严苛，有很多烦人的规矩 (#`皿´)，而且以太也确实筹备了世界净化仪式，不是吗？"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "但你利用了我！"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "那又如何？你现在说这些有什么用？"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "从今天起，帕拉恩度已不复存在。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "......"
+          }
+        ]
+      },
+      {
+        "id": "deleted-messages",
+        "label": "删除消息",
+        "messages": [
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "我看到你和兔兔的对话记录，里面说，为了防止帕拉恩度查出你是双面间谍，兔兔写了一个删除聊天记录的程序，但只能按随机顺序删除之前的对话"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "然而，程序却刚刚好“随机地“将我所需要的关键信息都留存了下来。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "权杖骑士的账号密码，入侵数据库的终端……就像是一步步引导着我走向目标一样。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "你不会想说，这些都只是巧合吧？"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "你说得对"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "你看到的那些记录，不是程序随机删除的结果，而是我们删了其他消息，只将重要信息筛选出来，特地留给你看的"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "是不是非常贴心呀"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "......"
+          }
+        ]
+      },
+      {
+        "id": "cleaning-list",
+        "label": "清洗名单",
+        "messages": [
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "我在权杖骑士的空间里，找到了一些清洗名单"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "其中一份名单里面，出现了萌萌小兔兔宝宝这个名字，但他的清洗状态那一栏，却写着“暂未完成”。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "这似乎与我了解到的事实有所出入，请你解释一下。"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "没错，他还没死呢"
+          },
+          {
+            "speaker": "rabbit",
+            "type": "text",
+            "text": "没错！我还没死呢！"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "？"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "你突然跑出来讲一句话干嘛(#`皿´)"
+          },
+          {
+            "speaker": "rabbit",
+            "type": "text",
+            "text": "1000号都知道我还活着了，我为什么不能讲话了(#`皿´)"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "那赛博炼金术师呢？我在清洗名单里面根本没有找到她的名字"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "可她在最开始的时候就倒下了"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "难道说...是你们俩谋害了她！？"
+          },
+          {
+            "speaker": "rabbit",
+            "type": "text",
+            "text": "谁会去做这种事情啊！(#`皿´)"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "当然不是！(#`皿´)"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "是我们收买了她。我们向她承诺，如果她照我们说的演，事成之后我们请她吃海底捞"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "......"
+          }
+        ]
+      },
+      {
+        "id": "decoded-notebook",
+        "label": "破译笔记",
+        "messages": [
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "你让我帮忙破译了两页初代炼金术师笔记残页，并说它涉及到了反转仪式的步骤。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "然而，这两页笔记的内容和反转仪式并没有什么关联"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "没错！"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "之前，我们就已经掌握反转仪式的流程了，不需要通过你的帮助"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "至于这两页笔记跟反转仪式有没有关联，我也不清楚"
+          },
+          {
+            "speaker": "sulfur",
+            "type": "text",
+            "text": "因为，我们只是随机选取了两页笔记，然后将它分配给了你，1000号。"
+          },
+          {
+            "speaker": "player",
+            "type": "text",
+            "text": "！？"
+          }
+        ]
+      }
+    ],
+    "ending": [
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "1000号，你比我想的要聪明多了"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "你是第一个向我们提出这些质疑的人"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "作为奖励，我已经如实回答了你刚才的那些问题"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "你还有什么想说的吗？"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "你们设计这样的骗局，到底是为了什么目的！？"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "当然是为了阻止帕拉恩度的世界净化仪式呀，这不是很明显吗"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "那你们为什么还要让一千名陌生人帮你们破译笔记残页？"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "......"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "咱们都已经彻底赢了，就算告诉这家伙也无所谓吧，这家伙已经什么都改变不了啦～(￣▽￣～)"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "行，那你说吧"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "最初，我们的目标是彻底推翻帕拉恩度，但并非出于什么正义无私的理由。"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "我们只是受不了那么多规矩，不想活在那么多条条框框的约束之下"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "然而，不是所有人心里的天平都会给“自由”赋予这么高的权重"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "在大部分人眼中，安稳才是最重要的。为了换取稳定的生活，遵守一些规则也是无可奈何的事情，毕竟，身边的人也都在做着同样的事情"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "想要做出改变、想要破坏规则的人，才是异类"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "因此，如果想要怂恿别人帮助我们，就得给帕拉恩度的所作所为添油加醋一番，给它抹黑，把它包装得很坏很坏ψ(｀▽´)ψ"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "后来，我们偷到了初代炼金术师笔记的完整版！"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "不是“我们”，是我偷到的！(#`皿´)"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "后来，她偷到了初代炼金术师笔记的完整版！"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "原版的笔记有厚厚的几千页，里面全是鬼画符，把它拿到手对我们也没有太大帮助"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "然而，一旦破译了整本笔记，我们能做到的可就不仅仅是推翻帕拉恩度了……"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "我们将能够掌握笔记里记载的许多强大的法术，拥有能够统治世界的力量！我们就可以在这个世界上为所欲为啦！ψ(｀▽´)ψ"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "ψ(｀▽´)ψ"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "所以，你们利用了这么多的陌生人，不仅仅是为了启动反转仪式"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "更重要的是，以此为借口，让他们帮你们分担破译笔记的工作！"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "几千页的厚厚的笔记，要破译很久很久，但若是分担给几千个人，每个人破译几页，很快就可以完成了"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "完全正确！1000号奖励100000000分！"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "你们利用了大家的正义感！你们欺骗了大家，让他们以为自己在参与拯救世界的进程，实际上只是在给你们当免费劳动力，只是在满足你们的一己私欲！"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "怎么滴 (#`皿´)"
+      },
+      {
+        "speaker": "rabbit",
+        "type": "text",
+        "text": "凝聚的力量，连时光都能超越 ヽ(≧ε≦)ノ"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "......"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "我还有最后一个问题"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "我还在以太空间的回收站里发现了一个日记文件"
+      },
+      {
+        "speaker": "player",
+        "type": "text",
+        "text": "但是它上锁了，需要密码才能打开"
+      },
+      {
+        "speaker": "sulfur",
+        "type": "image",
+        "image": {
+          "path": "assets/images/猫.jpg",
+          "alt": "有6个时钟的图片"
+        }
+      },
+      {
+        "speaker": "sulfur",
+        "type": "text",
+        "text": "根据这个线索，去*一切开始的地方*寻找答案吧"
+      },
+      {
+        "speaker": "system",
+        "type": "system",
+        "text": "[通讯已被切断]"
+      }
+    ]
+  }
 }

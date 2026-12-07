@@ -1,4 +1,6 @@
 import { getUserById, renderAvatar } from "./auth.js";
+import { createConfrontationController, validateConfrontation } from "./confrontation.js";
+import { appendAsteriskBoldText } from "./text-formatting.js";
 
 function validateConversation(conversation) {
   if (
@@ -11,6 +13,8 @@ function validateConversation(conversation) {
       (typeof conversation.participant?.nickname !== "string" ||
         typeof conversation.participant?.avatar !== "string" ||
         !/^assets\/images\/avatars\/[^/\\]+\.(?:png|jpe?g)$/i.test(conversation.participant.avatar))) ||
+    (conversation.confrontation !== undefined &&
+      !validateConfrontation(conversation.confrontation)) ||
     !Array.isArray(conversation.messages)
   ) {
     throw new Error("消息数据格式无效。");
@@ -128,27 +132,6 @@ function getMessagePreview(message, sender) {
   if (message.type === "file") return `${sender.nickname} 发送了文件`;
   if (message.type === "image") return `${sender.nickname} 发送了图片`;
   return message.text;
-}
-
-function appendFormattedMessageText(container, text) {
-  const emphasisPattern = /\*([^*]+)\*/g;
-  let cursor = 0;
-  let match;
-
-  while ((match = emphasisPattern.exec(text)) !== null) {
-    if (match.index > cursor) {
-      container.append(document.createTextNode(text.slice(cursor, match.index)));
-    }
-
-    const emphasis = document.createElement("strong");
-    emphasis.textContent = match[1];
-    container.append(emphasis);
-    cursor = emphasisPattern.lastIndex;
-  }
-
-  if (cursor < text.length) {
-    container.append(document.createTextNode(text.slice(cursor)));
-  }
 }
 
 function resolveDownloadName(template, sender, recipient) {
@@ -297,7 +280,7 @@ function renderMessages(
     } else {
       bubble = document.createElement("p");
       bubble.className = "message-bubble";
-      appendFormattedMessageText(bubble, message.text);
+      appendAsteriskBoldText(bubble, message.text);
     }
     content.append(bubble);
     row.append(avatar, content);
@@ -341,6 +324,12 @@ export async function initializeMessages(directory, self, elements) {
   const unlockForm = elements.unlockDialog.querySelector("form");
   const unlockInputs = Array.from(unlockForm.querySelectorAll("input"));
   const unlockError = unlockForm.querySelector(".chat-unlock-error");
+  const confrontation = createConfrontationController({
+    directory,
+    self,
+    elements,
+    openImage: openImagePreview,
+  });
   let imageScale = 1;
   let imageOffsetX = 0;
   let imageOffsetY = 0;
@@ -435,6 +424,7 @@ export async function initializeMessages(directory, self, elements) {
         elements.unlockDialog.showModal();
         unlockInputs[0].focus();
       }, openImagePreview);
+    confrontation.activate(selected.conversation, selected.contact);
     if (preserveScroll) {
       elements.chatMessages.scrollTop = oldTop + elements.chatMessages.scrollHeight - oldHeight;
     }
