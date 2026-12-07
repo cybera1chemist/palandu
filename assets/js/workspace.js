@@ -83,14 +83,7 @@ function createFolderIcon(item) {
     return createIconAsset("folder-trash_bin", "icon-folder-trash-bin", "workspace-folder-icon");
   }
 
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
-  icon.setAttribute("aria-hidden", "true");
-
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", "M3 5h7l2 2h9v12H3zM3 9h18");
-  icon.append(path);
-  return icon;
+  return createIconAsset("folder", "icon-folder", "workspace-folder-icon");
 }
 
 function createFileIcon(fileType) {

@@ -37,6 +37,8 @@ function validateConversation(conversation) {
     const validLink = message?.type === "link" &&
       typeof message.text === "string" &&
       typeof message.url === "string" &&
+      (message.openInCurrentPage === undefined ||
+        typeof message.openInCurrentPage === "boolean") &&
       /^https:\/\/[a-z\d.-]+(?::\d+)?(?:\/[^\s]*)?$/i.test(message.url);
     const validUnavailableFile = message?.type === "unavailable-file" &&
       typeof message.text === "string";
@@ -257,8 +259,8 @@ function renderMessages(
       bubble = document.createElement("a");
       bubble.className = "attachment-card program-link";
       bubble.href = message.url;
-      bubble.target = "_blank";
-      bubble.rel = "noopener noreferrer";
+      bubble.target = message.openInCurrentPage ? "_self" : "_blank";
+      if (!message.openInCurrentPage) bubble.rel = "noopener noreferrer";
       bubble.append(createFileIcon("program"));
       const title = document.createElement("span");
       title.className = "attachment-title";
