@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  background: #111;
+  font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.diary-viewer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #111;
+}
+
+.diary-viewer.diary-viewer--black {
+  background: #000;
+}
+
+.diary-page {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.diary-page--logo,
+.diary-page--eye {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: min(22vmin, 220px);
+  height: min(22vmin, 220px);
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
+.diary-page--logo,
+.diary-page--eye {
+  cursor: pointer;
+}
+
+.page-control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #e6e1ea;
+  cursor: pointer;
+}
+
+.page-control--previous {
+  left: clamp(4px, 1.5vw, 22px);
+}
+
+.page-control--next {
+  right: clamp(4px, 1.5vw, 22px);
+}
+
+.page-control img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.page-control:focus-visible,
+.diary-page--logo:focus-visible,
+.diary-page--eye:focus-visible {
+  outline: 2px solid #a988b9;
+  outline-offset: 3px;
+}
+
+.page-control[hidden] {
+  display: none;
+}

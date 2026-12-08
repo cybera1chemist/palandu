@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "recycle-bin",
+      "type": "folder",
+      "name": "回收站",
+      "items": [
+        {
+          "id": "diary",
+          "type": "file",
+          "title": "日记",
+          "fileType": "document",
+          "openable": true,
+          "shared": false,
+          "creator": "爱哭的美羊羊",
+          "password": "352810",
+          "target": "page-diary/diary.html"
+        }
+      ]
+    }
+  ]
+}

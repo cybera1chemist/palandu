@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <title>日记</title>
+    <link rel="stylesheet" href="./diary.css?v=arrows-visible-1">
+  </head>
+  <body>
+    <main class="diary-viewer" aria-label="日记查看器">
+      <img class="diary-page" id="diary-page" alt="日记第1页">
+
+      <button class="page-control page-control--previous" id="previous-page" type="button" aria-label="上一页">
+        <img src="../assets/icons/last.svg" alt="">
+      </button>
+      <button class="page-control page-control--next" id="next-page" type="button" aria-label="下一页">
+        <img src="../assets/icons/next.svg" alt="">
+      </button>
+    </main>
+    <script type="module" src="./diary.js"></script>
+  </body>
+</html>

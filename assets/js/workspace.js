@@ -29,13 +29,16 @@ function validateItems(items, path = "items") {
       typeof item.shared !== "boolean" ||
       !isNonEmptyString(item.creator) ||
       (item.openable && !item.passwordHint &&
+        !item.password &&
         (!isSafeWorkspacePath(item.path) ||
           (item.fileType === "spreadsheet" && !isSafeWorkspacePath(item.previewPath)) ||
           (item.fileType === "pdf" && !item.path.toLowerCase().endsWith(".pdf")))) ||
-      ((item.passwordHint !== undefined || item.target !== undefined) &&
-        (!isNonEmptyString(item.passwordHint) ||
-          typeof item.target !== "string" ||
-          !/^[\w-]+(?:\/[\w-]+)*\.html$/.test(item.target)))
+      ((item.passwordHint !== undefined || item.password !== undefined || item.target !== undefined) &&
+        (typeof item.target !== "string" ||
+          !/^[\w-]+(?:\/[\w-]+)*\.html$/.test(item.target) ||
+          (item.passwordHint !== undefined && !isNonEmptyString(item.passwordHint)) ||
+          (item.password !== undefined && !/^\d{4,}$/.test(item.password)) ||
+          (!item.passwordHint && !item.password)))
     ) {
       throw new Error(`空间数据格式无效：${itemPath} 文件信息不完整。`);
     }
@@ -160,9 +163,19 @@ function createWorkspaceItem(item, onOpenFolder, onOpenProtectedFile, directory)
     creator.textContent = `创建者：${item.creator}`;
     details.append(creator);
     button.dataset.itemId = item.id;
-    if (item.passwordHint) {
+    if (item.passwordHint || item.password) {
       button.setAttribute("aria-label", `输入密码以打开文件：${item.title}`);
-      button.addEventListener("click", () => onOpenProtectedFile(item));
+      button.addEventListener("click", () => {
+        try {
+          onOpenProtectedFile(item);
+        } catch (error) {
+          const notice = document.createElement("p");
+          notice.className = "page-error";
+          notice.setAttribute("role", "alert");
+          notice.textContent = error.message;
+          button.after(notice);
+        }
+      });
     } else if (item.openable) {
       button.setAttribute("aria-label", `在新标签页预览文件：${item.title}`);
       button.addEventListener("click", () => openWorkspaceFile(directory, item));
@@ -186,7 +199,7 @@ function getYesterdayPassword() {
   return `${month}${day}`;
 }
 
-function createPasswordPrompt(dialog) {
+function createPasswordPrompt(dialog, directory) {
   const form = dialog.querySelector("#workspace-password-form");
   const hint = dialog.querySelector("#workspace-password-hint");
   const input = dialog.querySelector("#workspace-password-input");
@@ -194,12 +207,26 @@ function createPasswordPrompt(dialog) {
   const cancel = dialog.querySelector("#workspace-password-cancel");
   let expectedPassword = "";
   let target = "";
+  let unlockKey = "";
+  let saveUnlockOnly = false;
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (input.value !== expectedPassword) {
       error.hidden = false;
       input.select();
+      return;
+    }
+
+    if (saveUnlockOnly) {
+      try {
+        localStorage.setItem(unlockKey, "true");
+      } catch {
+        error.textContent = "无法保存解锁状态，请检查浏览器存储设置。";
+        error.hidden = false;
+        return;
+      }
+      dialog.close();
       return;
     }
 
@@ -210,10 +237,25 @@ function createPasswordPrompt(dialog) {
   cancel.addEventListener("click", () => dialog.close());
 
   return (item) => {
-    expectedPassword = getYesterdayPassword();
+    saveUnlockOnly = typeof item.password === "string";
+    unlockKey = `palandu:workspace-unlocked:${directory}:${item.id}`;
+    if (saveUnlockOnly) {
+      try {
+        if (localStorage.getItem(unlockKey) === "true") {
+          window.location.assign(new URL(`../../${item.target}`, import.meta.url));
+          return;
+        }
+      } catch {
+        throw new Error("无法读取文件解锁状态，请检查浏览器存储设置。");
+      }
+    }
+    expectedPassword = saveUnlockOnly ? item.password : getYesterdayPassword();
     target = item.target;
-    hint.textContent = `密码提示：${item.passwordHint}`;
+    hint.textContent = item.passwordHint ? `密码提示：${item.passwordHint}` : "";
+    hint.hidden = !item.passwordHint;
     input.value = "";
+    input.maxLength = expectedPassword.length;
+    input.pattern = `[0-9]{${expectedPassword.length}}`;
     error.hidden = true;
     dialog.showModal();
     input.focus();
@@ -240,7 +282,7 @@ export async function initializeWorkspace(
 ) {
   const rootItems = await loadWorkspace(directory);
   renderRecentFiles(recentFiles, rootItems, onSelectRecentFile);
-  const openProtectedFile = createPasswordPrompt(passwordDialog);
+  const openProtectedFile = createPasswordPrompt(passwordDialog, directory);
   const path = [];
 
   function render() {

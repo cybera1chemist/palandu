@@ -1,6 +1,6 @@
 import { getCurrentUser, renderAvatar } from "./auth.js";
 import { loadAnnouncements, renderAnnouncementList } from "./announcements.js?v=bold-text-1";
-import { initializeWorkspace } from "./workspace.js";
+import { initializeWorkspace } from "./workspace.js?diary-unlock-v1";
 import { initializeMessages } from "./messages.js?confrontation-v2";
 import { initializeNavigation } from "./navigation.js?v=navigation-component-2";
 
