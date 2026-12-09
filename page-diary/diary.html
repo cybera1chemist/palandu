@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111111">
     <title>日记</title>
-    <link rel="stylesheet" href="./diary.css?v=arrows-visible-1">
+    <link rel="stylesheet" href="./diary.css?v=ending-video-1">
   </head>
   <body>
     <main class="diary-viewer" aria-label="日记查看器">
       <img class="diary-page" id="diary-page" alt="日记第1页">
+      <video
+        class="diary-ending-video"
+        id="diary-ending-video"
+        src="./真结局.mp4"
+        preload="auto"
+        playsinline
+        aria-label="真结局视频"
+      ></video>
+      <p class="diary-playback-error" id="diary-playback-error" role="alert" hidden></p>
 
       <button class="page-control page-control--previous" id="previous-page" type="button" aria-label="上一页">
         <img src="../assets/icons/last.svg" alt="">
@@ -18,6 +27,6 @@
         <img src="../assets/icons/next.svg" alt="">
       </button>
     </main>
-    <script type="module" src="./diary.js"></script>
+    <script type="module" src="./diary.js?v=ending-video-1"></script>
   </body>
 </html>

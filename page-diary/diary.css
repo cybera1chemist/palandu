@@ -39,6 +39,44 @@ body {
   object-fit: contain;
 }
 
+.diary-page--eye {
+  transition: opacity 1.2s ease;
+}
+
+.diary-ending-video {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.diary-viewer--playing .diary-page--eye {
+  opacity: 0;
+}
+
+.diary-viewer--playing .diary-ending-video {
+  opacity: 1;
+}
+
+.diary-playback-error {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
 .diary-page--logo,
 .diary-page--eye {
   inset: auto;
@@ -96,4 +134,11 @@ body {
 
 .page-control[hidden] {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-page--eye,
+  .diary-ending-video {
+    transition-duration: 0.01ms;
+  }
 }

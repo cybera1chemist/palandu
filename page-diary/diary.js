@@ -1,4 +1,6 @@
 const pageImage = document.querySelector("#diary-page");
+const endingVideo = document.querySelector("#diary-ending-video");
+const playbackError = document.querySelector("#diary-playback-error");
 const previousButton = document.querySelector("#previous-page");
 const nextButton = document.querySelector("#next-page");
 const pageCount = 6;
@@ -6,15 +8,16 @@ const pageCount = 6;
 let currentPage = 1;
 let showingLogo = false;
 let showingEye = false;
+let playingEnding = false;
 
 function render() {
   pageImage.classList.remove("diary-page--logo", "diary-page--eye");
   document.querySelector(".diary-viewer").classList.toggle(
     "diary-viewer--black",
-    showingLogo || showingEye
+    showingLogo || showingEye || playingEnding
   );
-  previousButton.hidden = showingEye || (!showingLogo && currentPage === 1);
-  nextButton.hidden = showingLogo || showingEye;
+  previousButton.hidden = playingEnding || showingEye || (!showingLogo && currentPage === 1);
+  nextButton.hidden = playingEnding || showingLogo || showingEye;
 
   if (showingEye) {
     pageImage.src = "../assets/images/eye.png";
@@ -71,13 +74,35 @@ function showEye() {
   render();
 }
 
+async function playEndingVideo() {
+  if (!showingEye || playingEnding) return;
+
+  playbackError.hidden = true;
+  playingEnding = true;
+  document.querySelector(".diary-viewer").classList.add("diary-viewer--playing");
+  render();
+  try {
+    await endingVideo.play();
+  } catch (error) {
+    playingEnding = false;
+    document.querySelector(".diary-viewer").classList.remove("diary-viewer--playing");
+    render();
+    playbackError.textContent = "视频无法播放，请确认浏览器支持 MP4 视频。";
+    playbackError.hidden = false;
+  }
+}
+
 previousButton.addEventListener("click", showPreviousPage);
 nextButton.addEventListener("click", showNextPage);
-pageImage.addEventListener("click", showEye);
+pageImage.addEventListener("click", () => {
+  if (showingLogo) showEye();
+  else if (showingEye) playEndingVideo();
+});
 pageImage.addEventListener("keydown", (event) => {
   if ((event.key === "Enter" || event.key === " ") && (showingLogo || showingEye)) {
     event.preventDefault();
-    showEye();
+    if (showingLogo) showEye();
+    else playEndingVideo();
   }
 });
 
