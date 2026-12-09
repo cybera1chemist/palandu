@@ -11,14 +11,6 @@ const welcomeState = document.querySelector("#welcome-state");
 const welcomeAvatar = document.querySelector("#welcome-avatar");
 const welcomeMessage = document.querySelector("#welcome-message");
 
-try {
-  if (await getCurrentUser()) {
-    window.location.replace("./index.html");
-  }
-} catch (error) {
-  message.textContent = error.message;
-}
-
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   message.textContent = "";
@@ -46,3 +38,13 @@ form.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 });
+
+submitButton.disabled = false;
+
+try {
+  if (await getCurrentUser()) {
+    window.location.replace("./index.html");
+  }
+} catch (error) {
+  message.textContent = error.message;
+}
