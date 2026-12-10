@@ -396,6 +396,12 @@ export function createConfrontationController({
     }
   }
 
+  function advanceCurrentTurn() {
+    if (!active || !active.progress.unlocked) return;
+    const turn = getCurrentTurn(active.progress, active.script);
+    if (turn.event) advanceTurn(turn.event.speaker);
+  }
+
   elements.sendButton.addEventListener("click", () => {
     if (!active) return;
     if (!active.progress.unlocked) {
@@ -409,7 +415,11 @@ export function createConfrontationController({
       }
       return;
     }
-    advanceTurn("player");
+    advanceCurrentTurn();
+  });
+
+  elements.messageDraft.addEventListener("click", () => {
+    advanceCurrentTurn();
   });
 
   elements.chatMessages.addEventListener("click", (event) => {
