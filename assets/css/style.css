@@ -670,6 +670,10 @@ button {
   font-size: 13px;
 }
 
+.announcement-audience {
+  color: var(--muted);
+}
+
 .announcement-body {
   margin-top: 18px;
   color: #46414a;

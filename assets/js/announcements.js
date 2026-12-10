@@ -68,6 +68,13 @@ function getAgeInDays(announcement) {
   return announcement.published.amount * UNIT_DAYS[announcement.published.unit];
 }
 
+function getAudienceLabel(announcement) {
+  if (announcement.whoCanView === "所有成员") {
+    return "所有权限等级成员可见";
+  }
+  return `权限等级${announcement.whoCanView.minimumLevel}及以上成员可见`;
+}
+
 export async function loadAnnouncements(profile) {
   const response = await fetch(ANNOUNCEMENTS_URL);
   if (!response.ok) {
@@ -193,7 +200,10 @@ export function renderAnnouncementList(
     time.textContent = announcement.published.label;
     const publisher = document.createElement("span");
     publisher.textContent = `发布者：${announcement.publisher}`;
-    metadata.append(time, publisher);
+    const audience = document.createElement("span");
+    audience.className = "announcement-audience";
+    audience.textContent = getAudienceLabel(announcement);
+    metadata.append(time, publisher, audience);
 
     article.append(heading, metadata, createAnnouncementBody(announcement));
     container.append(article);
