@@ -1381,6 +1381,24 @@
       "type": "text",
       "text": "被难倒了吧，哼哼( ˘ω˘ )"
     },
+
+    {
+      "id": "message-1711",
+      "dateLabel": "四个月前",
+      "locked": true,
+      "senderId": "external-mengmeng",
+      "type": "text",
+      "text": "温馨提示：为确保图纸准确，在照着画的时候最好使用1:2的长方形纸哦( ˘ω˘ )"
+    },
+    {
+      "id": "message-1731",
+      "dateLabel": "四个月前",
+      "locked": true,
+      "senderId": "32465190",
+      "type": "text",
+      "text": "我办公室有打印机……"
+    },
+    
     {
       "id": "message-173",
       "dateLabel": "四个月前",
