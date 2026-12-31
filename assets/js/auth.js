@@ -49,6 +49,9 @@ async function fetchUser(directory) {
     !profile ||
     typeof profile.id !== "string" ||
     typeof profile.password !== "string" ||
+    (profile.alternatePasswords !== undefined &&
+      (!Array.isArray(profile.alternatePasswords) ||
+        !profile.alternatePasswords.every((password) => typeof password === "string"))) ||
     typeof profile.nickname !== "string"
   ) {
     throw new Error(`账号资料 ${directory} 格式无效。`);
@@ -78,7 +81,9 @@ export async function findMatchingUser(id, password) {
     profile: await fetchUser(directory),
   })));
   return profiles.find(({ profile }) =>
-    profile.id === id && profile.password.toLowerCase() === password.toLowerCase()
+    profile.id === id &&
+    [profile.password, ...(profile.alternatePasswords ?? [])]
+      .some((candidate) => candidate.toLowerCase() === password.toLowerCase())
   ) ?? null;
 }
 
