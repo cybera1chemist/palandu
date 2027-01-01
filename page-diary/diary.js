@@ -74,6 +74,19 @@ function showEye() {
   render();
 }
 
+function scheduleVideoPreload() {
+  const preload = () => {
+    endingVideo.preload = "auto";
+    endingVideo.load();
+  };
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preload, { timeout: 5000 });
+  } else {
+    window.setTimeout(preload, 1500);
+  }
+}
+
 async function playEndingVideo() {
   if (!showingEye || playingEnding) return;
 
@@ -107,3 +120,8 @@ pageImage.addEventListener("keydown", (event) => {
 });
 
 render();
+if (document.readyState === "complete") {
+  scheduleVideoPreload();
+} else {
+  window.addEventListener("load", scheduleVideoPreload, { once: true });
+}
