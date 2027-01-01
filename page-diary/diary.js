@@ -4,11 +4,44 @@ const playbackError = document.querySelector("#diary-playback-error");
 const previousButton = document.querySelector("#previous-page");
 const nextButton = document.querySelector("#next-page");
 const pageCount = 6;
+const pageSources = Array.from(
+  { length: pageCount },
+  (_, index) => `./page-images/${index + 1}.jpg`
+);
+const preloadedPages = [];
+const requestedPages = new Set();
+let preloadingStarted = false;
+
+// 第一页先按正常优先级加载；显示出来后再在后台预加载其余页面，
+// 按页码顺序加载，切换页码时就能直接命中缓存，也不会拖慢第一页。
+function preloadFrom(startIndex) {
+  for (let index = startIndex; index < pageSources.length; index += 1) {
+    const src = pageSources[index];
+    if (index === currentPage - 1 || requestedPages.has(src)) continue;
+    requestedPages.add(src);
+    const image = new Image();
+    image.decoding = "async";
+    image.fetchPriority = "low";
+    image.src = src;
+    preloadedPages.push(image);
+    const continuePreloading = () => preloadFrom(index + 1);
+    image.addEventListener("load", continuePreloading, { once: true });
+    image.addEventListener("error", continuePreloading, { once: true });
+    return;
+  }
+}
+
+function startPreloading() {
+  if (preloadingStarted) return;
+  preloadingStarted = true;
+  preloadFrom(0);
+}
 
 let currentPage = 1;
 let showingLogo = false;
 let showingEye = false;
 let playingEnding = false;
+let endingVideoPrepared = false;
 
 function render() {
   pageImage.classList.remove("diary-page--logo", "diary-page--eye");
@@ -39,7 +72,7 @@ function render() {
     return;
   }
 
-  pageImage.src = `./page-images/${currentPage}.jpg`;
+  pageImage.src = pageSources[currentPage - 1];
   pageImage.alt = `日记第${currentPage}页`;
   pageImage.removeAttribute("role");
   pageImage.removeAttribute("aria-label");
@@ -63,6 +96,7 @@ function showNextPage() {
     currentPage += 1;
   } else {
     showingLogo = true;
+    prepareEndingVideo();
   }
   render();
 }
@@ -74,17 +108,11 @@ function showEye() {
   render();
 }
 
-function scheduleVideoPreload() {
-  const preload = () => {
-    endingVideo.preload = "auto";
-    endingVideo.load();
-  };
-
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(preload, { timeout: 5000 });
-  } else {
-    window.setTimeout(preload, 1500);
-  }
+function prepareEndingVideo() {
+  if (endingVideoPrepared) return;
+  endingVideoPrepared = true;
+  endingVideo.preload = "auto";
+  endingVideo.load();
 }
 
 async function playEndingVideo() {
@@ -105,6 +133,7 @@ async function playEndingVideo() {
   }
 }
 
+pageImage.addEventListener("load", startPreloading, { once: true });
 previousButton.addEventListener("click", showPreviousPage);
 nextButton.addEventListener("click", showNextPage);
 pageImage.addEventListener("click", () => {
@@ -120,8 +149,3 @@ pageImage.addEventListener("keydown", (event) => {
 });
 
 render();
-if (document.readyState === "complete") {
-  scheduleVideoPreload();
-} else {
-  window.addEventListener("load", scheduleVideoPreload, { once: true });
-}
