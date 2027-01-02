@@ -3,6 +3,10 @@ import { loadAnnouncements, renderAnnouncementList } from "./announcements.js?v=
 import { initializeWorkspace } from "./workspace.js?diary-unlock-v1";
 import { initializeMessages } from "./messages.js?confrontation-v2";
 import { initializeNavigation } from "./navigation.js?v=navigation-component-2";
+import {
+  registerDiaryServiceWorker,
+  scheduleDiaryPrefetch,
+} from "./diary-prefetch.js?v=diary-prefetch-1";
 
 const mainContent = document.querySelector(".main-content");
 const homeView = document.querySelector("#home-view");
@@ -92,6 +96,9 @@ try {
     const initialSection = ["主页", "公告", "空间", "消息", "我"].includes(requestedSection)
       ? requestedSection
       : "主页";
+    if (currentUser.directory === "user3") {
+      registerDiaryServiceWorker();
+    }
     await initializeNavigation({ currentUser, activeSection: initialSection });
     document.addEventListener("palandu:navigate", (event) => {
       renderSection(event.detail.section);
@@ -171,6 +178,8 @@ try {
       document.querySelector("#recent-announcements").replaceChildren(message.cloneNode(true));
       document.querySelector("#announcement-list").replaceChildren(message);
     }
+
+    scheduleDiaryPrefetch(currentUser.directory);
   }
 } catch (error) {
   const errorMessage = document.createElement("p");

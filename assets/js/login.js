@@ -1,4 +1,11 @@
 import { findMatchingUser, getCurrentUser, renderAvatar, setUserCookie } from "./auth.js";
+import { registerDiaryServiceWorker } from "./diary-prefetch.js?v=diary-prefetch-1";
+
+function prepareDiaryForUser(user) {
+  if (user?.directory === "user3") {
+    registerDiaryServiceWorker();
+  }
+}
 
 const form = document.querySelector("#login-form");
 const idInput = document.querySelector("#account-id");
@@ -24,6 +31,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     setUserCookie(user.directory);
+    prepareDiaryForUser(user);
     logo.hidden = true;
     heading.hidden = true;
     form.hidden = true;
@@ -42,7 +50,9 @@ form.addEventListener("submit", async (event) => {
 submitButton.disabled = false;
 
 try {
-  if (await getCurrentUser()) {
+  const currentUser = await getCurrentUser();
+  if (currentUser) {
+    prepareDiaryForUser(currentUser);
     window.location.replace("./index.html");
   }
 } catch (error) {

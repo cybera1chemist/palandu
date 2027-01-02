@@ -1,16 +1,19 @@
+import { DIARY_PAGE_IMAGES, DIARY_VIDEO_URL } from "../assets/js/diary-prefetch.js?v=diary-prefetch-1";
+
 const pageImage = document.querySelector("#diary-page");
 const endingVideo = document.querySelector("#diary-ending-video");
 const playbackError = document.querySelector("#diary-playback-error");
 const previousButton = document.querySelector("#previous-page");
 const nextButton = document.querySelector("#next-page");
-const pageCount = 6;
-const pageSources = Array.from(
-  { length: pageCount },
-  (_, index) => `./page-images/${index + 1}.jpg`
-);
+const pageCount = DIARY_PAGE_IMAGES.length;
+const pageSources = DIARY_PAGE_IMAGES;
 const preloadedPages = [];
 const requestedPages = new Set();
 let preloadingStarted = false;
+
+if (endingVideo.src !== DIARY_VIDEO_URL) {
+  endingVideo.src = DIARY_VIDEO_URL;
+}
 
 // 第一页先按正常优先级加载；显示出来后再在后台预加载其余页面，
 // 按页码顺序加载，切换页码时就能直接命中缓存，也不会拖慢第一页。
@@ -29,6 +32,7 @@ function preloadFrom(startIndex) {
     image.addEventListener("error", continuePreloading, { once: true });
     return;
   }
+  prepareEndingVideo();
 }
 
 function startPreloading() {
@@ -134,6 +138,7 @@ async function playEndingVideo() {
 }
 
 pageImage.addEventListener("load", startPreloading, { once: true });
+pageImage.addEventListener("error", startPreloading, { once: true });
 previousButton.addEventListener("click", showPreviousPage);
 nextButton.addEventListener("click", showNextPage);
 pageImage.addEventListener("click", () => {
